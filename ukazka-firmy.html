@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukázka pro firmy | AI dílna</title>
+<meta name="description" content="Ilustrační ukázka toho, co si firmy odnesou z AI dílny Tomáše Kováře: vyplněná karta postupu a návrh pravidel pro práci s AI na jednu stránku.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f2f2 url(img/grain.png);color:#1b1d1f;font:17px/1.6 "Inter Tight",Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px max(5vw,20px) 80px}
+a{color:inherit}
+header a{display:inline-flex;align-items:center;gap:12px;font-weight:500;text-decoration:none}
+header img{width:34px;height:34px}
+h1{font-weight:500;font-size:clamp(34px,5vw,52px);letter-spacing:-.035em;line-height:1.05;margin:48px 0 20px}
+h2{font-weight:500;font-size:22px;letter-spacing:-.015em;margin:36px 0 8px}
+p,ul{margin:0 0 12px}
+ul{padding-left:20px}
+.lead{font-size:19px}
+footer{margin-top:48px;padding-top:20px;border-top:1px dashed #9b9fa1;color:#4b5053;font-size:15px}
+/* Ukázky: jen #1b1d1f, #d3d5d6, #f2f2f2 */
+ol{margin:0 0 12px;padding-left:22px}
+p,li,dd{text-wrap:pretty}
+.nb{white-space:nowrap}
+.note{margin:36px 0 0;padding:14px 18px;border-radius:16px;background:#1b1d1f;color:#f2f2f2;font-size:15px;line-height:1.45}
+.note b{font-weight:500}
+.note+h1{margin-top:32px}
+.part{margin:56px 0 0;font-size:15px;font-weight:500;letter-spacing:.02em}
+.part+h2{margin-top:2px}
+.sub{font-size:16px;line-height:1.5}
+.card{margin-top:18px;border:1px solid #1b1d1f;border-radius:20px;background:#f2f2f2;overflow:hidden}
+.head{padding:16px 22px 15px;background:#1b1d1f;color:#f2f2f2}
+.head span{display:block;font-size:14px;letter-spacing:.02em}
+.head b{display:block;margin-top:2px;font-weight:500;font-size:22px;letter-spacing:-.015em;line-height:1.25}
+.card dl{margin:0;padding:0 22px}
+.row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px dashed #1b1d1f}
+.row:first-child{border-top:0}
+.row dt{font-weight:500;line-height:1.35}
+.row dd{margin:0;line-height:1.5}
+.row ul,.row ol{margin:0}
+.row li+li{margin-top:4px}
+.row p{margin:0 0 8px}
+.prompt{margin:0;padding:14px 16px;border-radius:12px;background:#d3d5d6;line-height:1.5}
+.prompt p{margin:0 0 8px}
+.prompt p:last-child{margin:0}
+.row small{display:block;margin-top:4px;font-size:14px;line-height:1.4}
+.blank{letter-spacing:.06em}
+.sign{margin:0;padding:13px 22px;border-top:1px solid #1b1d1f;font-size:15px}
+@media(max-width:620px){
+  body{font-size:16px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .card dl{padding:0 16px}
+  .head,.sign{padding-left:16px;padding-right:16px}
+}
+@media print{
+  @page{size:A4;margin:10mm 12mm}
+  body{background:#fff;font-size:9.3pt;line-height:1.36}
+  main{max-width:none;padding:0}
+  header a{gap:7px;font-size:8.5pt}
+  header img{width:18px;height:18px}
+  .note{margin-top:6px;padding:4px 9px;border:1px solid #1b1d1f;border-radius:8px;background:#fff;color:#1b1d1f;font-size:8.6pt;line-height:1.35}
+  .note+h1{margin-top:8px}
+  h1{font-size:19pt;margin:8px 0 3px}
+  .lead{font-size:10pt;line-height:1.38;margin-bottom:3px}
+  .part{margin-top:6px;font-size:8.3pt}
+  h2{font-size:12.5pt;margin:0 0 1px}
+  .sub{font-size:9.3pt;margin-bottom:3px}
+  .card{margin-top:5px;border-radius:10px;background:#fff}
+  .head{padding:5px 11px;background:#fff;color:#1b1d1f;border-bottom:1px solid #1b1d1f}
+  .head span{font-size:8.2pt}
+  .head b{font-size:11.5pt}
+  .card dl{padding:0 11px}
+  .row{grid-template-columns:31mm minmax(0,1fr);gap:1px 9px;padding:4px 0;break-inside:avoid}
+  .row li+li{margin-top:0}
+  .row p{margin-bottom:2px}
+  .prompt{padding:5px 8px;border:1px dashed #1b1d1f;border-radius:6px;background:#fff;line-height:1.32}
+  .prompt p{margin-bottom:2px}
+  .row small{margin-top:0;font-size:8.2pt}
+  .sign{padding:5px 11px;font-size:8.6pt}
+  #pravidla{break-before:page}
+  #pravidla .part{margin-top:0}
+  footer{margin-top:8px;padding-top:5px;color:#1b1d1f;font-size:8.2pt}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./"><img src="img/mark.svg" alt="" width="34" height="34">AI dílna · Tomáš Kovář</a></header>
+<p class="note"><b>Ilustrační ukázka.</b> Na dílně kartu postupu každý vyplní pro svůj vlastní úkol a&nbsp;firma po dílně dostane návrh pravidel ke schválení. E-shop i&nbsp;úkol níže jsou vymyšlené, nejde o&nbsp;výstup žádného klienta.</p>
+<h1>Ukázka: co si z&nbsp;dílny odnesete</h1>
+<p class="lead">Z&nbsp;dílny si každý odnese kartu postupu pro jeden svůj úkol, vyzkoušenou na vlastní práci. Firma k&nbsp;tomu dostane návrh pravidel pro práci s&nbsp;AI na jednu stránku. Takhle může vypadat obojí.</p>
+
+<section id="karta">
+<p class="part">Část A</p>
+<h2>Vyplněná karta postupu</h2>
+<p class="sub">Kartu si každý dopíše na konci dílny. Podle ní pak úkol zvládne i&nbsp;kolega, který u&nbsp;toho nebyl.</p>
+<div class="card">
+  <div class="head"><span>Karta postupu</span><b>Odpověď zákazníkovi, jehož objednávka má zpoždění</b></div>
+  <dl>
+    <div class="row"><dt>Úkol a&nbsp;kdo ho dělá</dt><dd>Zákazník se ptá, kde je objednávka, která nedorazila v&nbsp;termínu. Odpovídá kdokoli ze zákaznické péče. Cíl: zákazník ví, co se děje, kdy zboží dostane a&nbsp;jaké má možnosti.</dd></div>
+    <div class="row"><dt>Nástroj a&nbsp;účet</dt><dd>Nástroj povolený v&nbsp;pravidlech firmy, přihlášený firemním účtem. Soukromý účet ne.</dd></div>
+    <div class="row"><dt>Co připravit</dt><dd><ul>
+      <li>Dotaz zákazníka bez osobních údajů. Jméno, e-mail, adresu, telefon a&nbsp;číslo objednávky nahraďte značkami [zákazník] a&nbsp;[číslo].</li>
+      <li>Stav objednávky ze systému: co chybí, proč a&nbsp;nový termín, pokud je potvrzený.</li>
+      <li>Co smíte nabídnout podle obchodních podmínek, třeba zrušení objednávky nebo náhradní zboží.</li>
+      <li>Jednu starší povedenou odpověď bez jmen. Podle ní AI pozná váš tón.</li>
+    </ul></dd></div>
+    <div class="row"><dt>Zadání (prompt)</dt><dd>
+      <p>Uložené ve sdíleném dokumentu týmu. Co je v&nbsp;hranatých závorkách, doplníte pokaždé znovu.</p>
+      <blockquote class="prompt">
+        <p>Píšeš za zákaznickou péči e-shopu s&nbsp;kuchyňskými potřebami. Odpovídáš zákazníkovi, jehož objednávka má zpoždění. Cíl: zákazník ví, co se děje, kdy zboží dostane a&nbsp;jaké má možnosti. Tón: vykání, věcně a&nbsp;vlídně, bez superlativů a&nbsp;bez dlouhých omluv. Délka: nejvýše šest vět. Fakta ber jen z&nbsp;podkladů níže. Termín ani náhradu nevymýšlej; když něco chybí, napiš [DOPLNIT].</p>
+        <p>Vzor naší odpovědi: [povedená odpověď bez jmen]<br>
+        Dotaz zákazníka: [dotaz bez osobních údajů]<br>
+        Stav objednávky: [co chybí, proč, potvrzený termín]<br>
+        Co smíme nabídnout: [možnosti podle obchodních podmínek]</p>
+      </blockquote>
+    </dd></div>
+    <div class="row"><dt>Kroky</dt><dd><ol>
+      <li>Ze zprávy zákazníka smažte osobní údaje.</li>
+      <li>V&nbsp;systému objednávek ověřte stav a&nbsp;termín. To AI vědět nemůže.</li>
+      <li>Zkopírujte zadání, doplňte hranaté závorky a&nbsp;vložte ho do nástroje.</li>
+      <li>Odpověď nepřepisujte ručně. Napište nástroji, co změnit: „kratší“, „vlídněji“, „bez první věty“.</li>
+      <li>Text vložte do e-mailu a&nbsp;doplňte jméno zákazníka a&nbsp;číslo objednávky.</li>
+      <li>Projděte kontrolu níže a&nbsp;odešlete pod svým jménem.</li>
+    </ol></dd></div>
+    <div class="row"><dt>Před odesláním vždy zkontrolujte</dt><dd><ul>
+      <li>Termín a&nbsp;stav souhlasí se systémem objednávek.</li>
+      <li>Nabízíte jen to, co dovolují obchodní podmínky nebo co schválil vedoucí.</li>
+      <li>Jméno a&nbsp;číslo objednávky jsou správně a&nbsp;v&nbsp;textu nezůstalo [DOPLNIT].</li>
+      <li>Odpověď neslibuje nic navíc a&nbsp;zní jako vy, ne jako šablona.</li>
+    </ul></dd></div>
+    <div class="row"><dt>Do AI nikdy nevkládejte</dt><dd>Jména, e-maily, adresy a&nbsp;telefony zákazníků, čísla objednávek, platební údaje, nákupní ceny, smlouvy s&nbsp;dodavateli, hesla a&nbsp;přístupy do e-shopu.</dd></div>
+    <div class="row"><dt>Čas na jednu odpověď</dt><dd>před: <span class="blank">______</span>&nbsp;min / po: <span class="blank">______</span>&nbsp;min<small>Doplní tým po dvou týdnech používání. Je to odhad, ne měření.</small></dd></div>
+  </dl>
+  <p class="sign">Autor karty: <span class="blank">____________</span> · Datum: <span class="blank">________</span> · Znovu projít: <span class="blank">________</span></p>
+</div>
+</section>
+
+<section id="pravidla">
+<p class="part">Část B</p>
+<h2>Návrh pravidel pro práci s&nbsp;AI ve firmě</h2>
+<p class="sub">Ilustrační návrh na jednu stránku. Firma ho po dílně upraví a&nbsp;schválí; v&nbsp;hranatých závorkách je to, co doplní vedení.</p>
+<div class="card">
+  <div class="head"><span>Návrh ke schválení</span><b>Pravidla pro práci s&nbsp;AI ve firmě [název]</b></div>
+  <dl>
+    <div class="row"><dt>1.&nbsp;Nástroje a&nbsp;účty</dt><dd>Pro práci používáme jen [nástroj] s&nbsp;firemním účtem. Soukromé účty na firemní práci nepoužíváme. Jiný nástroj jen po domluvě s&nbsp;[funkce]. U&nbsp;bezplatných účtů v&nbsp;nastavení zakážeme použití konverzací k&nbsp;trénování AI.</dd></div>
+    <div class="row"><dt>2.&nbsp;Co do AI patří</dt><dd>Veřejné informace (náš web, ceník, popisy zboží), naše texty bez jmen, šablony, osnovy a&nbsp;příklady, ve kterých jsou jména nahrazená („Zákazník&nbsp;A“, „částka&nbsp;X“).</dd></div>
+    <div class="row"><dt>3.&nbsp;Co do AI nikdy nevkládáme</dt><dd>Osobní údaje zákazníků a&nbsp;kolegů (jména, e-maily, adresy, telefony, čísla objednávek), platební a&nbsp;bankovní údaje, smlouvy a&nbsp;podmínky domluvené s&nbsp;konkrétními klienty, nákupní ceny, marže a&nbsp;interní čísla, hesla a&nbsp;přístupy, a&nbsp;to ani na snímku obrazovky. Zkrátka nic, co bychom nesměli poslat e-mailem mimo firmu.</dd></div>
+    <div class="row"><dt>4.&nbsp;Kdo kontroluje výstupy</dt><dd>Každý text z&nbsp;AI přečte člověk, než odejde ven. Za text odpovídá ten, kdo ho posílá. Fakta, ceny a&nbsp;termíny ověřujeme ve zdroji, ne v&nbsp;AI. Texty pro veřejnost (web, newsletter, sociální sítě) navíc přečte [funkce].</dd></div>
+    <div class="row"><dt>5.&nbsp;Kdo rozhoduje</dt><dd>O&nbsp;nástrojích, účtech a&nbsp;těchto pravidlech rozhoduje [funkce, např. jednatel]. Když si nejsme jistí, ptáme se [funkce] dřív, než něco vložíme. Když se do AI dostane něco, co tam nepatří, konverzaci smažeme a&nbsp;hned to řekneme [funkce]. Viníka nehledáme.</dd></div>
+    <div class="row"><dt>6.&nbsp;Označování</dt><dd>Texty, které člověk přečetl a&nbsp;za které odpovídá, neoznačujeme. Označíme obrázky a&nbsp;videa z&nbsp;AI, které by mohly vypadat jako skutečné fotky nebo skuteční lidé, a&nbsp;odpovědi, které by zákazníkům posílala AI bez člověka, třeba chatbot na webu.</dd></div>
+    <div class="row"><dt>7.&nbsp;Revize</dt><dd>Pravidla projdeme znovu [datum, např. za půl roku] a&nbsp;také vždy, když přibude nový nástroj. Revizi svolá [funkce].</dd></div>
+  </dl>
+  <p class="sign">Schvaluje (jméno a&nbsp;funkce): <span class="blank">______________</span> · Datum: <span class="blank">________</span> · Platí od: <span class="blank">________</span></p>
+</div>
+</section>
+
+<footer>Chcete si kartu postupu vyplnit pro vlastní úkol? <a href="./#kontakt">Domluvte si 15minutový hovor</a>, nebo volejte <a href="tel:+420732377713" class="nb">+420&nbsp;732&nbsp;377&nbsp;713</a>.</footer>
+</main>
+</body>
+</html>

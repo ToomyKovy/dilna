@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ukázka pro školy | AI dílna</title>
+<meta name="description" content="Ilustrační ukázka toho, co si učitelé odnesou z AI dílny Tomáše Kováře: příprava hodiny s AI a návrh pravidel pro AI ve škole na jednu stránku.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-ext-500.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(fonts/inter-tight-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f2f2 url(img/grain.png);color:#1b1d1f;font:17px/1.6 "Inter Tight",Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px max(5vw,20px) 80px}
+a{color:inherit}
+header a{display:inline-flex;align-items:center;gap:12px;font-weight:500;text-decoration:none}
+header img{width:34px;height:34px}
+h1{font-weight:500;font-size:clamp(34px,5vw,52px);letter-spacing:-.035em;line-height:1.05;margin:48px 0 20px}
+h2{font-weight:500;font-size:22px;letter-spacing:-.015em;margin:36px 0 8px}
+p,ul{margin:0 0 12px}
+ul{padding-left:20px}
+.lead{font-size:19px}
+footer{margin-top:48px;padding-top:20px;border-top:1px dashed #9b9fa1;color:#4b5053;font-size:15px}
+/* Ukázky: jen #1b1d1f, #d3d5d6, #f2f2f2 */
+ol{margin:0 0 12px;padding-left:22px}
+p,li,dd{text-wrap:pretty}
+.nb{white-space:nowrap}
+.note{margin:36px 0 0;padding:14px 18px;border-radius:16px;background:#1b1d1f;color:#f2f2f2;font-size:15px;line-height:1.45}
+.note b{font-weight:500}
+.note+h1{margin-top:32px}
+.part{margin:56px 0 0;font-size:15px;font-weight:500;letter-spacing:.02em}
+.part+h2{margin-top:2px}
+.sub{font-size:16px;line-height:1.5}
+.card{margin-top:18px;border:1px solid #1b1d1f;border-radius:20px;background:#f2f2f2;overflow:hidden}
+.head{padding:16px 22px 15px;background:#1b1d1f;color:#f2f2f2}
+.head span{display:block;font-size:14px;letter-spacing:.02em}
+.head b{display:block;margin-top:2px;font-weight:500;font-size:22px;letter-spacing:-.015em;line-height:1.25}
+.card dl{margin:0;padding:0 22px}
+.row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px dashed #1b1d1f}
+.row:first-child{border-top:0}
+.row dt{font-weight:500;line-height:1.35}
+.row dd{margin:0;line-height:1.5}
+.row ul,.row ol{margin:0}
+.row li+li{margin-top:4px}
+.row p{margin:0 0 8px}
+.row.wide{grid-template-columns:minmax(0,1fr)}
+.prompt{margin:0;padding:14px 16px;border-radius:12px;background:#d3d5d6;line-height:1.5}
+.prompt p{margin:0 0 8px}
+.prompt p:last-child{margin:0}
+.prompt ol{margin:0 0 8px}
+.row small{display:block;margin-top:4px;font-size:14px;line-height:1.4}
+.blank{letter-spacing:.06em}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 10px}
+.levels div{padding:10px 13px;border:1px dashed #1b1d1f;border-radius:12px;line-height:1.45}
+.levels b{display:block;font-weight:500}
+.sign{margin:0;padding:13px 22px;border-top:1px solid #1b1d1f;font-size:15px}
+@media(max-width:620px){
+  body{font-size:16px}
+  .row,.levels{grid-template-columns:minmax(0,1fr)}
+  .card dl{padding:0 16px}
+  .head,.sign{padding-left:16px;padding-right:16px}
+}
+@media print{
+  @page{size:A4;margin:10mm 12mm}
+  body{background:#fff;font-size:9.3pt;line-height:1.36}
+  main{max-width:none;padding:0}
+  header a{gap:7px;font-size:8.5pt}
+  header img{width:18px;height:18px}
+  .note{margin-top:6px;padding:4px 9px;border:1px solid #1b1d1f;border-radius:8px;background:#fff;color:#1b1d1f;font-size:8.6pt;line-height:1.35}
+  .note+h1{margin-top:8px}
+  h1{font-size:19pt;margin:8px 0 3px}
+  .lead{font-size:10pt;line-height:1.38;margin-bottom:3px}
+  .part{margin-top:6px;font-size:8.3pt}
+  h2{font-size:12.5pt;margin:0 0 1px}
+  .sub{font-size:9.3pt;margin-bottom:3px}
+  .card{margin-top:5px;border-radius:10px;background:#fff}
+  .head{padding:5px 11px;background:#fff;color:#1b1d1f;border-bottom:1px solid #1b1d1f}
+  .head span{font-size:8.2pt}
+  .head b{font-size:11.5pt}
+  .card dl{padding:0 11px}
+  .row{grid-template-columns:31mm minmax(0,1fr);gap:1px 9px;padding:4px 0;break-inside:avoid}
+  .row li+li{margin-top:0}
+  .row p{margin-bottom:2px}
+  .prompt{padding:5px 8px;border:1px dashed #1b1d1f;border-radius:6px;background:#fff;line-height:1.32}
+  .prompt p{margin-bottom:2px}
+  .row small{margin-top:0;font-size:8.2pt}
+  .sign{padding:5px 11px;font-size:8.6pt}
+  .row.wide{grid-template-columns:minmax(0,1fr)}
+  .prompt ol{margin-bottom:2px}
+  .levels{gap:6px;margin:2px 0 3px}
+  .levels div{padding:3px 7px;border-radius:6px;line-height:1.32}
+  #pravidla{break-before:page}
+  #pravidla .part{margin-top:0}
+  footer{margin-top:8px;padding-top:5px;color:#1b1d1f;font-size:8.2pt}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./"><img src="img/mark.svg" alt="" width="34" height="34">AI dílna · Tomáš Kovář</a></header>
+<p class="note"><b>Ilustrační ukázka.</b> Na dílně ji každý učitel vyplní pro svou vlastní hodinu a&nbsp;škola po dílně dostane návrh pravidel k&nbsp;projednání. Hodina níže je vymyšlená, nejde o&nbsp;výstup žádné školy.</p>
+<h1>Ukázka: co si učitelé z&nbsp;dílny odnesou</h1>
+<p class="lead">Každý učitel si na dílně s&nbsp;AI připraví dvě vlastní hodiny a&nbsp;mezi oběma odpoledni si postup vyzkouší ve třídě. Škola k&nbsp;tomu dostane návrh pravidel pro AI na jednu stránku. Takhle může vypadat obojí.</p>
+
+<section id="priprava">
+<p class="part">Část A</p>
+<h2>Příprava hodiny s&nbsp;AI</h2>
+<p class="sub">Ukázková příprava z&nbsp;dějepisu: s&nbsp;čím pomáhá AI, co učitel kontroluje a&nbsp;jak zadat práci, kterou si žák musí promyslet sám.</p>
+<div class="card">
+  <div class="head"><span>Příprava s&nbsp;AI · Dějepis, 9.&nbsp;ročník</span><b>Srpen&nbsp;1968 ve dvou pramenech</b></div>
+  <dl>
+    <div class="row"><dt>Hodina</dt><dd>Dvě vyučovací hodiny a&nbsp;krátký úkol na doma. Žáci porovnají dva prameny ke stejné události: oficiální výklad srpna&nbsp;1968 z&nbsp;roku&nbsp;1970 a&nbsp;vzpomínku pamětníka. Cíl: žák zdůvodní, kterému prameni věří víc, a&nbsp;opře se o&nbsp;konkrétní místa v&nbsp;textu.</dd></div>
+    <div class="row"><dt>S&nbsp;čím pomáhá AI</dt><dd>Otázky k&nbsp;pramenům od snadných po těžší, kritéria hodnocení a&nbsp;jednodušší znění otázek. Prameny vybírá učitel sám, AI je nevytváří.</dd></div>
+    <div class="row"><dt>Do AI nepatří</dt><dd>Jména žáků, známky a&nbsp;informace o&nbsp;konkrétních žácích, třeba o&nbsp;podpůrných opatřeních. Stačí obecný popis jako v&nbsp;zadání níže.</dd></div>
+    <div class="row"><dt>Zadání pro AI (prompt)</dt><dd>
+      <blockquote class="prompt">
+        <p>Učím dějepis v&nbsp;9.&nbsp;ročníku základní školy. Téma: [srpen&nbsp;1968 a&nbsp;normalizace]. Žáci už znají: [co třída probrala]. Připravuji práci na [dvě vyučovací hodiny], ve které žáci porovnají dva prameny: [stručný popis pramene&nbsp;1] a&nbsp;[stručný popis pramene&nbsp;2]. Navrhni:</p>
+        <ol>
+          <li>pět otázek k&nbsp;pramenům od snadných po těžší: kdo text napsal, kdy, pro koho, co chce čtenáři sdělit a&nbsp;co vynechává;</li>
+          <li>jednu otázku, na kterou nejde odpovědět bez vlastního názoru opřeného o&nbsp;místa v&nbsp;textu;</li>
+          <li>kritéria hodnocení na třech úrovních;</li>
+          <li>jednodušší znění otázek pro žáky, kterým čtení dělá potíže.</li>
+        </ol>
+        <p>Prameny nevytvářej ani necituj, mám vlastní. Když si nejsi jistý datem, jménem nebo faktem, napiš [OVĚŘIT].</p>
+      </blockquote>
+    </dd></div>
+    <div class="row"><dt>Zadání pro žáky</dt><dd>
+      <p><b>Úroveň AI:</b> v&nbsp;hodině bez AI, doma omezená AI (smíte si nechat vysvětlit pojmy, text píšete sami).</p>
+      <ol>
+        <li>V&nbsp;hodině ve dvojicích, bez mobilů a&nbsp;počítačů: dostanete dva prameny na papíře. Ke každému zapište, kdo ho napsal, kdy a&nbsp;pro koho.</li>
+        <li>Najděte místo, kde si prameny odporují, a&nbsp;v&nbsp;obou textech ho podtrhněte.</li>
+        <li>Doma napište šest až osm vět: Kterému prameni věříte víc a&nbsp;proč? Opřete se o&nbsp;dvě podtržená místa.</li>
+        <li>Na začátku další hodiny bez zařízení dopíšete dvě věty: proč jste vybrali právě tato místa. Učitel se několika z&nbsp;vás zeptá ústně.</li>
+      </ol>
+    </dd></div>
+    <div class="row"><dt>Proč to samotná AI za žáka nevyřeší</dt><dd><ul>
+      <li>Prameny jsou jen na papíře a&nbsp;první část vzniká v&nbsp;hodině bez zařízení.</li>
+      <li>Hodnotí se práce s&nbsp;konkrétními místy v&nbsp;textu a&nbsp;vlastní zdůvodnění, ne obecné shrnutí, které AI napíše snadno.</li>
+      <li>Žák musí bez zařízení vysvětlit, proč vybral svá místa. Kdo text jen opsal, vysvětluje to těžko.</li>
+      <li>Úplně zabránit použití AI nejde. Zadání ale stojí na tom, co text od AI nenahradí.</li>
+    </ul></dd></div>
+    <div class="row"><dt>Co učitel zkontroluje</dt><dd><ul>
+      <li>Data, jména a&nbsp;pojmy v&nbsp;otázkách a&nbsp;kritériích jsou ověřené v&nbsp;učebnici. AI se v&nbsp;nich plete.</li>
+      <li>Otázky odpovídají tomu, co třída probrala, a&nbsp;stihnou se za dvě hodiny.</li>
+      <li>Žádná citace od AI se k&nbsp;žákům nedostane, dokud není dohledaná ve zdroji.</li>
+      <li>Kritéria hodnotí uvažování žáka, ne uhlazený text.</li>
+      <li>Zadání pro žáky je vyzkoušené v&nbsp;AI: co by AI za žáka zvládla, to se přesune do hodiny.</li>
+    </ul></dd></div>
+    <div class="row"><dt>Čas na přípravu</dt><dd>bez AI: <span class="blank">______</span>&nbsp;min / s&nbsp;AI: <span class="blank">______</span>&nbsp;min<small>Doplní učitel po hodině. Je to odhad, ne měření.</small></dd></div>
+  </dl>
+  <p class="sign">Vyzkoušeno ve třídě dne: <span class="blank">________</span> · Co příště upravit: <span class="blank">______________________</span></p>
+</div>
+</section>
+
+<section id="pravidla">
+<p class="part">Část B</p>
+<h2>Návrh pravidel pro AI ve škole</h2>
+<p class="sub">Ilustrační návrh na jednu stránku. Škola ho po dílně projedná na poradě a&nbsp;upraví; v&nbsp;hranatých závorkách je to, co doplní vedení.</p>
+<div class="card">
+  <div class="head"><span>Návrh k&nbsp;projednání</span><b>Pravidla pro AI ve škole [název]</b></div>
+  <dl>
+    <div class="row wide"><dt>1.&nbsp;Tři úrovně u&nbsp;každého zadání</dt><dd>
+      <div class="levels">
+        <div><b>Bez AI</b>Žák pracuje sám a&nbsp;AI nepoužívá. Typicky písemky, testy a&nbsp;práce v&nbsp;hodině.</div>
+        <div><b>Omezená AI</b>Jen na to, co učitel u&nbsp;zadání vyjmenuje, třeba vysvětlit pojem nebo zkontrolovat pravopis. Text píše žák sám.</div>
+        <div><b>AI jako nástroj</b>Žák AI používat smí. Na konci připíše, v&nbsp;jakém nástroji a&nbsp;k&nbsp;čemu ji použil. Za obsah odpovídá sám.</div>
+      </div>
+      <p>Učitel úroveň napíše ke každému zadání: na papír, na tabuli nebo do online učebny. Kde úroveň chybí, platí bez AI.</p>
+    </dd></div>
+    <div class="row"><dt>2.&nbsp;Co žáci do AI nevkládají</dt><dd>Své celé jméno, adresu a&nbsp;telefon. Jména, fotky a&nbsp;texty spolužáků a&nbsp;učitelů. Hesla a&nbsp;přihlašovací údaje. Nic osobního o&nbsp;sobě ani o&nbsp;druhých, třeba o&nbsp;zdraví nebo rodině. Testy, které učitel nedovolil sdílet. Ve škole žáci pracují jen ve školních účtech; osobní účty mají věkové limity.</dd></div>
+    <div class="row"><dt>3.&nbsp;Osobní údaje žáků: pravidlo pro učitele</dt><dd>Jména, známky, hodnocení, fotky, údaje o&nbsp;zdraví a&nbsp;podpůrných opatřeních ani práce žáků se jménem nevkládáme do žádného nástroje mimo školní účty, které škola schválila. I&nbsp;ve školním účtu jen to nutné: práci žáka bez jména, situaci bez jmen. Zprávu rodičům může AI pomoct napsat, jména a&nbsp;známky ale doplníme až mimo ni. U&nbsp;bezplatných účtů na přípravy bez údajů žáků zakážeme použití konverzací k&nbsp;trénování AI. Při pochybnostech se ptáme pověřence pro ochranu osobních údajů školy.</dd></div>
+    <div class="row"><dt>4.&nbsp;Sporné případy</dt><dd><ol>
+      <li>Výsledek takzvaného detektoru AI nebereme jako důkaz, tyto nástroje se mýlí.</li>
+      <li>Učitel si se žákem promluví o&nbsp;práci: jak postupoval a&nbsp;co myslel dvěma konkrétními místy.</li>
+      <li>Když žák práci vysvětlit neumí, zpracuje ji znovu v&nbsp;hodině.</li>
+      <li>Když úroveň u&nbsp;zadání nebyla jasně oznámená, nejde to k&nbsp;tíži žáka.</li>
+      <li>Opakované případy řeší třídní učitel s&nbsp;vedením a&nbsp;zákonnými zástupci podle školního řádu.</li>
+    </ol></dd></div>
+    <div class="row"><dt>5.&nbsp;Kdo rozhoduje</dt><dd>O&nbsp;úrovni u&nbsp;zadání rozhoduje vyučující. O&nbsp;schválených nástrojích a&nbsp;účtech vedení školy po poradě s&nbsp;[funkce, např. koordinátor ICT]. Část pro žáky se po schválení doplní do školního řádu a&nbsp;třídní učitelé ji vysvětlí třídám.</dd></div>
+    <div class="row"><dt>6.&nbsp;Revize</dt><dd>Pravidla projdeme na poradě [datum, např. na konci pololetí]: co se osvědčilo a&nbsp;co upravit. Revizi připraví [jméno, funkce].</dd></div>
+  </dl>
+  <p class="sign">Projednáno na poradě dne: <span class="blank">________</span> · Schvaluje (jméno a&nbsp;funkce): <span class="blank">______________</span></p>
+</div>
+</section>
+
+<footer>Chcete takovou přípravu zkusit s&nbsp;vlastní sborovnou? <a href="./#kontakt">Domluvte si 15minutový hovor</a>, nebo volejte <a href="tel:+420732377713" class="nb">+420&nbsp;732&nbsp;377&nbsp;713</a>.</footer>
+</main>
+</body>
+</html>

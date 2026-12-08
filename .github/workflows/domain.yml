@@ -1,0 +1,44 @@
+# Moves the website to aidilny.cz by itself once the domain's DNS points at GitHub Pages, and switches the
+# contact address to tomas@aidilny.cz once the mailboxes work (setup.ps1 sets the variable MAIL_READY).
+name: domain
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  domain:
+    runs-on: ubuntu-latest
+    env:
+      DOMAIN: aidilny.cz
+      OLD: https://toomykovy.github.io/dilna/
+      MAIL_READY: ${{ vars.MAIL_READY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the site at the domain when DNS is ready
+        run: |
+          pages="index.html ochrana-udaju.html ukazka-firmy.html ukazka-skoly.html"
+          a=$(dig +short A "$DOMAIN" | sort | tr '\n' ' ')
+          echo "A records: $a"
+          changed=0
+          if echo "$a" | grep -q '185.199.108.153' && [ ! -f CNAME ]; then
+            echo "$DOMAIN" > CNAME
+            for f in $pages; do [ -f "$f" ] && sed -i "s#$OLD#https://$DOMAIN/#g" "$f"; done
+            changed=1
+          fi
+          if [ "$MAIL_READY" = "true" ] && grep -qs 'hoblk.tom@gmail.com' $pages; then
+            for f in $pages; do [ -f "$f" ] && sed -i "s#hoblk.tom@gmail.com#tomas@$DOMAIN#g" "$f"; done
+            touch .mx-ok
+            changed=1
+          fi
+          if [ "$changed" = 1 ]; then
+            git config user.name "AI agent"
+            git config user.email "215825969+ToomyKovy@users.noreply.github.com"
+            git add -A && git commit -m "Move to $DOMAIN" && git push
+          else
+            echo "nothing to change"
+          fi
