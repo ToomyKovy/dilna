@@ -132,6 +132,7 @@ p,li,dd,.flow b,h2,h3{text-wrap:pretty}
 
 .me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(36px,6vw,96px)}
 .me p+p{margin-top:16px}
+.portrait{display:block;width:min(100%,300px);height:auto;margin-top:28px;border-radius:18px}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,5vw,80px);margin-top:44px}
 .faq dd{margin-top:8px;color:var(--soft);max-width:58ch}
 
@@ -411,7 +412,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
 
 <section class="band">
   <div class="in me">
-    <h2>Dílnu vede Tomáš&nbsp;Kovář</h2>
+    <div class="who">
+      <h2>Dílnu vede Tomáš&nbsp;Kovář</h2>
+      <img class="portrait" src="img/tomas.jpg" alt="Tomáš Kovář" width="480" height="600" loading="lazy">
+    </div>
     <div>
       <p class="lead">Pracuji v&nbsp;marketingu a&nbsp;obchodu mezi firmami a&nbsp;AI používám každý den. Navrhuji automatizace a&nbsp;AI agenty, kteří vyhledávají informace, připravují podklady a&nbsp;přebírají rutinní práci. Mám za sebou sérii setkání o&nbsp;AI pro kolegy bez technického zaměření, takže vím, kde lidé nejčastěji narážejí.</p>
       <p class="lead">Dílny pro firmy a&nbsp;školy nabízím nově a&nbsp;reference zatím nemám. Proto pilotní ceny, faktura až po&nbsp;dílně a&nbsp;hovor předem, na kterém otevřeně řeknu, jestli vám dílna pomůže. První e-maily za mě píše můj AI agent; každou zprávu schvaluji.</p>
