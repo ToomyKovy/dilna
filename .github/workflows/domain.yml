@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Point the site at the domain when DNS is ready
         run: |
-          pages="index.html ochrana-udaju.html ukazka-firmy.html ukazka-skoly.html"
+          pages="index.html ochrana-udaju.html ukazka-firmy.html ukazka-skoly.html termin.html"
           a=$(dig +short A "$DOMAIN" | sort | tr '\n' ' ')
           echo "A records: $a"
           changed=0
