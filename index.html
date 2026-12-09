@@ -79,9 +79,14 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .facts dt{font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
 .facts dd{color:var(--soft);line-height:1.35;margin-top:4px}
 
-.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(36px,6vw,96px);margin-top:clamp(36px,4vw,60px);align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(36px,6vw,96px);margin-top:clamp(36px,4vw,60px);align-items:start}
 p,li,dd,.flow b,h2,h3{text-wrap:pretty}
 .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px clamp(36px,6vw,96px);align-items:end}
+.top.wide{grid-template-columns:minmax(0,1fr);max-width:900px}
+.offer ol.az{margin-top:16px;counter-reset:az;list-style:none;padding:0}
+.offer ol.az li{counter-increment:az;position:relative;padding:9px 0 9px 26px;border-top:1px dashed var(--line);line-height:1.4}
+.offer ol.az li::before{content:counter(az);position:absolute;left:0;top:9px;width:auto;height:auto;border-radius:0;background:none;font-weight:500}
+.aside{margin-top:28px;padding:16px 18px;border-radius:16px;background:#f2f2f2;line-height:1.4;max-width:560px}
 .flow li{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.15fr);gap:18px;align-items:center;padding:17px 0;border-top:1px dashed var(--line);line-height:1.3}
 .flow li:last-child{border-bottom:1px dashed var(--line)}
 .dark .flow li{border-color:#5b6063}
@@ -206,20 +211,20 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
   <div class="in">
     <div>
       <h1>Naučím váš tým používat AI na vlastní práci</h1>
-      <p class="lead">Praktická dílna v&nbsp;češtině pro malé firmy, sborovny a&nbsp;třídy. Každý pracuje na úkolu, který ho opravdu čeká, a&nbsp;odchází se sepsaným postupem a&nbsp;jasnými pravidly, co do AI nepatří. A&nbsp;co se vyplatí svěřit AI natrvalo, vám postavím na míru.</p>
+      <p class="lead">Praktická dílna v&nbsp;češtině pro malé firmy, sborovny a&nbsp;třídy. Nejdřív základy, bez kterých AI nejde pochopit: tokeny, agenti, konektory a&nbsp;bezpečnost. Pak práce na vlastním: firmy si postaví prvního AI agenta na opakovanou práci, učitelé přípravy do hodin. A&nbsp;co se vyplatí svěřit AI natrvalo, vám postavím na míru.</p>
       <div class="act">
         <a class="btn" href="termin.html">Vybrat termín hovoru</a>
       </div>
-      <p class="slots">Termín si vyberete sami. Na hovory mám čas ve všední dny <span class="nb">12:00–13:00</span> a&nbsp;<span class="nb">16:30–18:00</span>, v&nbsp;pátek i&nbsp;<span class="nb">8:00–10:00</span>.</p>
+      <p class="slots">Termín si vyberete sami v&nbsp;kalendáři.</p>
       <p class="links"><a href="#firmy">Pro firmy</a><a href="#skoly">Pro školy</a><a href="#studenti">Pro studenty</a><a href="#na-miru">Řešení na míru</a></p>
     </div>
     <div class="k"><svg viewBox="0 0 340 340" role="img" aria-label="Písmeno K složené z propojených teček"><g fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="4 4" opacity=".45"><path d="M110,0L110,340"/><path d="M0,110L340,110"/><path d="M170,0L170,340"/><path d="M0,170L340,170"/><path d="M230,0L230,340"/><path d="M0,230L340,230"/><path d="M40,300L300,40"/><path d="M40,40L300,300"/><circle cx="230" cy="110" r="34"/><circle cx="230" cy="230" r="34"/><circle cx="110" cy="110" r="34"/></g><path class="k" d="M231.8,252.9 229.9,253.1 226.8,252.8 224.1,252.2 221.9,251.5 219.9,250.7 217.6,249.4 215.2,247.7 213.6,246.2 212.3,244.8 211.2,243.2 210.4,242.1 209.2,239.9 208.5,238.1 208.0,236.6 207.6,235.4 207.3,233.6 206.9,230.4 206.5,228.8 206.1,227.8 205.6,226.8 205.1,225.8 204.5,224.9 203.1,223.4 176.6,196.9 175.4,195.8 174.4,195.1 173.4,194.5 172.4,194.0 171.2,193.5 169.6,193.1 166.4,192.7 164.8,192.4 163.4,192.0 161.4,191.3 159.9,190.7 157.8,189.5 156.7,188.8 153.9,186.7 152.3,185.8 151.1,185.2 149.9,184.9 148.8,184.6 147.4,184.4 136.6,184.4 134.6,184.7 133.6,185.0 132.6,185.4 131.2,186.0 130.1,186.7 129.1,187.4 128.0,188.4 127.1,189.5 126.3,190.8 125.6,191.9 125.1,193.2 124.6,195.1 124.4,197.1 124.4,206.9 124.5,208.2 124.7,209.4 125.3,211.2 126.1,212.9 126.8,214.1 128.8,216.7 129.5,217.8 130.7,219.9 131.3,221.4 132.1,223.6 132.6,225.8 132.9,227.9 133.1,229.9 132.9,232.1 132.6,234.2 132.1,236.4 131.3,238.8 130.6,240.2 129.4,242.4 127.8,244.6 126.4,246.2 124.8,247.7 122.6,249.2 120.2,250.6 118.8,251.3 116.4,252.1 114.2,252.6 112.1,252.9 109.9,253.1 106.8,252.8 104.8,252.4 103.5,252.1 101.9,251.5 99.9,250.7 97.6,249.4 95.4,247.8 93.8,246.4 92.4,244.8 91.2,243.2 90.0,241.4 89.3,240.1 88.5,238.1 87.9,236.2 87.4,234.1 87.1,232.1 86.9,229.9 87.1,227.9 87.4,225.8 87.9,223.6 88.7,221.4 89.3,219.9 90.5,217.8 91.2,216.7 93.2,214.1 93.9,212.9 94.7,211.2 95.3,209.4 95.5,208.1 95.6,206.8 95.5,192.4 95.4,191.1 95.1,189.9 94.7,188.8 94.2,187.6 93.3,186.1 91.2,183.3 90.5,182.2 89.3,180.1 88.5,178.2 87.9,176.2 87.4,174.1 87.1,172.1 86.9,169.9 87.2,166.9 87.6,164.9 88.0,163.4 88.7,161.2 89.4,159.8 90.6,157.7 93.2,154.1 93.9,152.9 94.7,151.2 95.2,149.6 95.5,148.2 95.6,146.9 95.6,132.9 95.5,131.6 95.2,130.2 94.8,128.9 94.3,127.8 93.3,126.1 91.2,123.3 90.5,122.2 89.3,120.1 88.5,118.2 87.9,116.2 87.4,114.1 87.1,112.1 86.9,109.9 87.2,106.8 87.6,104.8 87.9,103.5 88.5,101.9 89.3,99.9 90.6,97.6 92.2,95.4 93.6,93.8 95.2,92.4 97.4,90.8 99.8,89.4 101.8,88.5 103.6,87.9 106.4,87.3 109.9,86.9 113.4,87.3 116.1,87.8 118.2,88.5 120.1,89.3 122.4,90.6 124.6,92.2 126.2,93.6 127.7,95.2 129.2,97.4 130.8,100.0 131.5,101.9 132.2,104.1 132.7,106.1 132.9,107.9 133.1,109.9 132.9,112.1 132.7,113.9 132.1,116.2 131.5,118.2 130.8,120.0 129.2,122.6 126.8,125.9 126.2,126.9 125.4,128.4 124.9,130.1 124.5,131.6 124.4,133.1 124.4,142.8 124.5,144.4 124.8,145.6 125.0,146.6 125.5,147.8 126.0,148.8 126.6,149.8 127.3,150.8 128.1,151.6 128.9,152.4 129.8,153.1 130.8,153.7 131.8,154.3 132.8,154.7 133.8,155.1 134.9,155.3 136.1,155.5 137.2,155.6 147.1,155.6 148.8,155.4 150.2,155.1 151.8,154.5 153.2,153.7 154.1,153.2 157.4,150.8 160.1,149.2 161.9,148.5 163.4,148.0 164.6,147.6 166.4,147.3 169.6,146.9 171.2,146.5 172.4,146.0 173.4,145.5 174.4,144.9 175.4,144.2 176.3,143.4 178.6,141.1 203.1,116.6 204.2,115.4 204.8,114.6 205.4,113.6 205.9,112.6 206.3,111.6 206.8,109.8 207.3,106.1 208.0,103.4 208.5,101.8 209.2,100.0 210.4,97.9 211.2,96.8 212.2,95.4 213.8,93.6 215.2,92.3 216.8,91.2 217.8,90.5 219.8,89.4 221.8,88.5 223.4,88.0 224.9,87.6 226.9,87.2 230.1,86.9 233.1,87.2 235.1,87.6 236.6,88.0 238.8,88.7 240.2,89.4 242.2,90.5 243.3,91.2 244.8,92.4 246.4,93.8 247.6,95.2 248.8,96.8 250.0,98.6 250.7,99.9 251.5,101.9 252.1,103.8 252.6,105.9 252.9,107.9 253.1,109.9 252.9,112.1 252.7,113.6 252.4,115.2 252.0,116.6 251.5,118.2 250.7,120.1 249.5,122.2 248.8,123.2 247.7,124.8 246.4,126.2 244.8,127.6 242.6,129.2 240.2,130.6 238.2,131.5 236.1,132.2 233.8,132.7 230.2,133.2 228.6,133.6 227.4,134.1 226.2,134.7 225.2,135.3 224.2,136.1 198.9,161.4 197.8,163.0 196.8,164.8 196.2,166.6 195.8,168.6 195.8,169.9 195.8,171.2 196.0,172.6 196.3,173.8 196.7,174.9 197.2,176.1 197.9,177.2 198.6,178.2 199.7,179.4 223.8,203.5 224.8,204.3 225.8,205.0 226.9,205.7 228.1,206.2 229.1,206.6 230.1,206.8 233.9,207.3 236.6,208.0 238.2,208.5 240.1,209.3 242.4,210.6 244.9,212.5 246.4,213.8 247.6,215.2 248.8,216.7 249.5,217.8 250.6,219.8 251.2,221.1 252.1,223.6 252.7,226.4 253.1,229.9 252.9,232.1 252.7,233.8 252.4,235.2 252.1,236.4 251.6,237.9 250.7,240.1 249.5,242.2 247.8,244.6 246.2,246.4 244.6,247.8 243.2,248.8 242.1,249.6 240.1,250.7 238.2,251.5 236.8,252.0 234.1,252.6 231.8,252.9ZM185.0,110.0 185.0,110.8 184.9,111.6 184.8,112.3 184.7,113.1 184.5,113.9 184.3,114.6 184.0,115.4 183.7,116.1 183.4,116.8 183.0,117.5 182.6,118.2 182.1,118.8 181.7,119.4 181.1,120.0 180.6,120.6 180.0,121.1 179.4,121.7 178.8,122.1 178.2,122.6 177.5,123.0 176.8,123.4 176.1,123.7 175.4,124.0 174.6,124.3 173.9,124.5 173.1,124.7 172.3,124.8 171.6,124.9 170.8,125.0 170.0,125.0 169.2,125.0 168.4,124.9 167.7,124.8 166.9,124.7 166.1,124.5 165.4,124.3 164.6,124.0 163.9,123.7 163.2,123.4 162.5,123.0 161.8,122.6 161.2,122.1 160.6,121.7 160.0,121.1 159.4,120.6 158.9,120.0 158.3,119.4 157.9,118.8 157.4,118.2 157.0,117.5 156.6,116.8 156.3,116.1 156.0,115.4 155.7,114.6 155.5,113.9 155.3,113.1 155.2,112.3 155.1,111.6 155.0,110.8 155.0,110.0 155.0,109.2 155.1,108.4 155.2,107.7 155.3,106.9 155.5,106.1 155.7,105.4 156.0,104.6 156.3,103.9 156.6,103.2 157.0,102.5 157.4,101.8 157.9,101.2 158.3,100.6 158.9,100.0 159.4,99.4 160.0,98.9 160.6,98.3 161.2,97.9 161.8,97.4 162.5,97.0 163.2,96.6 163.9,96.3 164.6,96.0 165.4,95.7 166.1,95.5 166.9,95.3 167.7,95.2 168.4,95.1 169.2,95.0 170.0,95.0 170.8,95.0 171.6,95.1 172.3,95.2 173.1,95.3 173.9,95.5 174.6,95.7 175.4,96.0 176.1,96.3 176.8,96.6 177.5,97.0 178.2,97.4 178.8,97.9 179.4,98.3 180.0,98.9 180.6,99.4 181.1,100.0 181.7,100.6 182.1,101.2 182.6,101.8 183.0,102.5 183.4,103.2 183.7,103.9 184.0,104.6 184.3,105.4 184.5,106.1 184.7,106.9 184.8,107.7 184.9,108.4 185.0,109.2ZM185.0,230.0 185.0,230.8 184.9,231.6 184.8,232.3 184.7,233.1 184.5,233.9 184.3,234.6 184.0,235.4 183.7,236.1 183.4,236.8 183.0,237.5 182.6,238.2 182.1,238.8 181.7,239.4 181.1,240.0 180.6,240.6 180.0,241.1 179.4,241.7 178.8,242.1 178.2,242.6 177.5,243.0 176.8,243.4 176.1,243.7 175.4,244.0 174.6,244.3 173.9,244.5 173.1,244.7 172.3,244.8 171.6,244.9 170.8,245.0 170.0,245.0 169.2,245.0 168.4,244.9 167.7,244.8 166.9,244.7 166.1,244.5 165.4,244.3 164.6,244.0 163.9,243.7 163.2,243.4 162.5,243.0 161.8,242.6 161.2,242.1 160.6,241.7 160.0,241.1 159.4,240.6 158.9,240.0 158.3,239.4 157.9,238.8 157.4,238.2 157.0,237.5 156.6,236.8 156.3,236.1 156.0,235.4 155.7,234.6 155.5,233.9 155.3,233.1 155.2,232.3 155.1,231.6 155.0,230.8 155.0,230.0 155.0,229.2 155.1,228.4 155.2,227.7 155.3,226.9 155.5,226.1 155.7,225.4 156.0,224.6 156.3,223.9 156.6,223.2 157.0,222.5 157.4,221.8 157.9,221.2 158.3,220.6 158.9,220.0 159.4,219.4 160.0,218.9 160.6,218.3 161.2,217.9 161.8,217.4 162.5,217.0 163.2,216.6 163.9,216.3 164.6,216.0 165.4,215.7 166.1,215.5 166.9,215.3 167.7,215.2 168.4,215.1 169.2,215.0 170.0,215.0 170.8,215.0 171.6,215.1 172.3,215.2 173.1,215.3 173.9,215.5 174.6,215.7 175.4,216.0 176.1,216.3 176.8,216.6 177.5,217.0 178.2,217.4 178.8,217.9 179.4,218.3 180.0,218.9 180.6,219.4 181.1,220.0 181.7,220.6 182.1,221.2 182.6,221.8 183.0,222.5 183.4,223.2 183.7,223.9 184.0,224.6 184.3,225.4 184.5,226.1 184.7,226.9 184.8,227.7 184.9,228.4 185.0,229.2ZM245.0,170.0 245.0,170.8 244.9,171.6 244.8,172.3 244.7,173.1 244.5,173.9 244.3,174.6 244.0,175.4 243.7,176.1 243.4,176.8 243.0,177.5 242.6,178.2 242.1,178.8 241.7,179.4 241.1,180.0 240.6,180.6 240.0,181.1 239.4,181.7 238.8,182.1 238.2,182.6 237.5,183.0 236.8,183.4 236.1,183.7 235.4,184.0 234.6,184.3 233.9,184.5 233.1,184.7 232.3,184.8 231.6,184.9 230.8,185.0 230.0,185.0 229.2,185.0 228.4,184.9 227.7,184.8 226.9,184.7 226.1,184.5 225.4,184.3 224.6,184.0 223.9,183.7 223.2,183.4 222.5,183.0 221.8,182.6 221.2,182.1 220.6,181.7 220.0,181.1 219.4,180.6 218.9,180.0 218.3,179.4 217.9,178.8 217.4,178.2 217.0,177.5 216.6,176.8 216.3,176.1 216.0,175.4 215.7,174.6 215.5,173.9 215.3,173.1 215.2,172.3 215.1,171.6 215.0,170.8 215.0,170.0 215.0,169.2 215.1,168.4 215.2,167.7 215.3,166.9 215.5,166.1 215.7,165.4 216.0,164.6 216.3,163.9 216.6,163.2 217.0,162.5 217.4,161.8 217.9,161.2 218.3,160.6 218.9,160.0 219.4,159.4 220.0,158.9 220.6,158.3 221.2,157.9 221.8,157.4 222.5,157.0 223.2,156.6 223.9,156.3 224.6,156.0 225.4,155.7 226.1,155.5 226.9,155.3 227.7,155.2 228.4,155.1 229.2,155.0 230.0,155.0 230.8,155.0 231.6,155.1 232.3,155.2 233.1,155.3 233.9,155.5 234.6,155.7 235.4,156.0 236.1,156.3 236.8,156.6 237.5,157.0 238.2,157.4 238.8,157.9 239.4,158.3 240.0,158.9 240.6,159.4 241.1,160.0 241.7,160.6 242.1,161.2 242.6,161.8 243.0,162.5 243.4,163.2 243.7,163.9 244.0,164.6 244.3,165.4 244.5,166.1 244.7,166.9 244.8,167.7 244.9,168.4 245.0,169.2Z" fill="currentColor"/></svg></div>
   </div>
   <dl class="facts">
-    <div><dt>Vlastní úkoly</dt><dd>většinu času věnujete své skutečné práci</dd></div>
+    <div><dt>Základy</dt><dd>tokeny, chat a&nbsp;kód, agenti, MCP a&nbsp;bezpečnost</dd></div>
+    <div><dt>Vlastní práce</dt><dd>většinu času stavíte na tom, co vás opravdu čeká</dd></div>
+    <div><dt>Agent, který funguje</dt><dd>firmy odcházejí s&nbsp;první verzí agenta na svůj proces</dd></div>
     <div><dt>Malé skupiny</dt><dd>firmy do 10&nbsp;lidí, sborovny do&nbsp;20</dd></div>
-    <div><dt>Výsledek na papíře</dt><dd>sepsaný postup pro každého účastníka</dd></div>
-    <div><dt>Faktura až po&nbsp;dílně</dt><dd>konečné ceny, nejsem plátce DPH</dd></div>
   </dl>
 </section>
 
@@ -227,17 +232,16 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
   <div class="in">
     <div class="top">
       <h2>Pro firmy: obchod, marketing a&nbsp;péče o&nbsp;zákazníky</h2>
-      <p>Pro firmy do 50&nbsp;lidí, kde se hodně píše a&nbsp;AI zatím každý používá po svém.</p>
+      <p>Pro firmy do 50&nbsp;lidí, které od AI chtějí víc než chat: agenty, kteří opakovanou práci udělají sami a&nbsp;člověk jen schválí výsledek.</p>
     </div>
     <div class="two">
       <div>
-        <p class="cap">Příklady úkolů z&nbsp;dílny</p>
+        <p class="cap">Příklady agentů z&nbsp;dílny</p>
         <ul class="flow">
-          <li><span>Poznámky ze schůzky</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Nabídka pro klienta</b></li>
-          <li><span>Dotaz zákazníka</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Odpověď ve vašem tónu a&nbsp;podle vašich podmínek</b></li>
-          <li><span>Web firmy před schůzkou</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Příprava na jednu stránku</b></li>
-          <li><span>Popis produktu</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Verze pro e-shop, newsletter a&nbsp;druhý jazyk</b></li>
-          <li><span>Tabulka s&nbsp;čísly</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Krátká zpráva pro vedení</b></li>
+          <li><span>Schůzka v&nbsp;kalendáři</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Podklady o&nbsp;klientovi z&nbsp;webu a&nbsp;CRM</b></li>
+          <li><span>Nová poptávka</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Návrh nabídky z&nbsp;ceníku a&nbsp;vzorů, ke schválení</b></li>
+          <li><span>Čísla v&nbsp;tabulce každý pátek</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Přehled pro vedení přijde sám</b></li>
+          <li><span>Recenze a&nbsp;zmínky o&nbsp;firmě</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Týdenní souhrn, co o&nbsp;vás lidé píšou</b></li>
         </ul>
       </div>
       <div class="offer">
@@ -245,12 +249,12 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
         <div>
           <h3>AI dílna pro firmy</h3>
           <p class="price nb">15&nbsp;000&nbsp;Kč</p>
-          <p>4&nbsp;hodiny u&nbsp;vás nebo online, do 10&nbsp;lidí. Konečná cena, nejsem plátce DPH.</p>
+          <p>4&nbsp;hodiny u&nbsp;vás nebo online, do 10&nbsp;lidí.</p>
           <ul>
-            <li>15minutový hovor a&nbsp;příprava na vaše úkoly</li>
-            <li>Sepsaný postup pro každého účastníka</li>
-            <li>Návrh pravidel pro práci s&nbsp;AI na jednu stránku</li>
-            <li>Záznam o&nbsp;školení a&nbsp;faktura až po&nbsp;dílně</li>
+            <li>15minutový hovor a&nbsp;příprava na váš proces</li>
+            <li>Základy: tokeny, chat a&nbsp;kód, agenti, MCP a&nbsp;bezpečnost</li>
+            <li>První verze agenta a&nbsp;karta, co smí a&nbsp;kdo ho schvaluje</li>
+            <li>Návrh pravidel pro práci s&nbsp;AI a&nbsp;záznam o&nbsp;školení</li>
           </ul>
           <p class="pilot">Dílny nabízím nově. První dvě firmy, které dílnu absolvují do 31.&nbsp;března 2027, ji mají za <b class="nb">9&nbsp;900&nbsp;Kč</b>. Na oplátku prosím o&nbsp;zpětnou vazbu a, pokud budete spokojeni, o&nbsp;krátkou referenci.</p>
           <p class="more"><a href="ukazka-firmy.html">Ukázka, co si z&nbsp;dílny odnesete</a> · <a href="AI-dilna-pro-firmy.pdf">Nabídka v&nbsp;PDF</a></p>
@@ -282,12 +286,12 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
         <div>
           <h3>AI dílna pro sborovnu</h3>
           <p class="price nb">16&nbsp;000&nbsp;Kč</p>
-          <p>Dvě odpoledne po 3&nbsp;hodinách, celkem 8&nbsp;vyučovacích hodin, do 20&nbsp;učitelů. Konečná cena, nejsem plátce DPH.</p>
+          <p>Dvě odpoledne po 3&nbsp;hodinách, celkem 8&nbsp;vyučovacích hodin, do 20&nbsp;učitelů.</p>
           <ul>
             <li>15minutový hovor a&nbsp;příprava podle předmětů</li>
+            <li>Základy: jak AI funguje, co umí agenti a&nbsp;kam tečou data</li>
             <li>Dvě vyzkoušené přípravy pro každého učitele</li>
-            <li>Návrh pravidel pro AI ve škole na jednu stránku</li>
-            <li>Osvědčení pro každého učitele a&nbsp;faktura až po&nbsp;dílně</li>
+            <li>Pravidla pro AI ve škole a&nbsp;osvědčení pro každého</li>
           </ul>
           <p class="pilot">První škola, která dílnu absolvuje do konce června 2027, ji má za <b class="nb">9&nbsp;900&nbsp;Kč</b>. Na oplátku prosím o&nbsp;zpětnou vazbu a, pokud budete spokojeni, o&nbsp;krátkou referenci.</p>
           <p class="more"><a href="ukazka-skoly.html">Ukázka, co si učitelé odnesou</a> · <a href="AI-dilna-pro-skoly.pdf">Nabídka v&nbsp;PDF</a></p>
@@ -311,7 +315,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
           <li><span>Látka na písemku</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Procvičování s&nbsp;AI jako lektorem</b></li>
           <li><span>Vlastní text</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Zpětná vazba bez opisování</b></li>
           <li><span>Téma referátu</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Vlastní osnova a&nbsp;otázky</b></li>
-          <li><span>Fotka nebo jméno spolužáka</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Co do AI nepatří a&nbsp;proč</b></li>
+          <li><span>Osobní údaje, svoje i&nbsp;cizí</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Kam se v&nbsp;AI dostanou a&nbsp;proč je tam nedávat</b></li>
         </ul>
       </div>
       <div class="offer">
@@ -319,12 +323,11 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
         <div>
           <h3>AI dílna pro studenty</h3>
           <p class="price nb">4 900 Kč</p>
-          <p>90&nbsp;minut (2&nbsp;vyučovací hodiny) pro jednu třídu do 30&nbsp;žáků. Konečná cena, nejsem plátce DPH.</p>
+          <p>90&nbsp;minut (2&nbsp;vyučovací hodiny) pro jednu třídu do 30&nbsp;žáků.</p>
           <ul>
             <li>Ve školních účtech Google nebo Microsoft, ne v&nbsp;osobních</li>
             <li>Vyučující je u&nbsp;toho a&nbsp;dostane podklady, jak na dílnu navázat</li>
             <li>Pravidla, která si třída sestaví sama</li>
-            <li>Faktura až po&nbsp;dílně</li>
           </ul>
           <p class="pilot">Dvě třídy za <b class="nb">8 900 Kč</b>, tři v jednom dni za <b class="nb">12 900 Kč</b>, třeba na projektový den.</p>
         </div>
@@ -335,34 +338,34 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
 
 <section class="band" id="na-miru">
   <div class="in">
-    <div class="top">
-      <h2>Na míru: AI, která práci udělá za vás</h2>
-      <p>Někdy nestačí tým naučit. Opakovanou práci, která zabírá hodiny týdně, umím postavit jako AI agenta nebo automatizaci: udělá ji sama a&nbsp;člověk jen zkontroluje výsledek.</p>
+    <div class="top wide">
+      <h2>Na míru: firemní mozek a&nbsp;agenti, kteří práci udělají za vás</h2>
+      <p>Někdy nestačí tým naučit. Firemní mozek, agenty a&nbsp;automatizace, které běží každý den, postavím na míru: práci udělají sami a&nbsp;člověk jen zkontroluje výsledek.</p>
     </div>
     <div class="two">
       <div>
         <p class="cap">Příklady řešení</p>
         <ul class="flow">
-          <li><span>Poptávky v&nbsp;e-mailu</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Roztříděné, s&nbsp;návrhem odpovědi ke schválení</b></li>
-          <li><span>Poznámky ze schůzky</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Nabídka v&nbsp;šabloně vaší firmy</b></li>
-          <li><span>Dotazy zákazníků</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Odpovědi podle vašich podmínek</b></li>
-          <li><span>Weby, tabulky a&nbsp;e-maily</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Týdenní přehled pro vedení</b></li>
+          <li><span>Dokumenty, ceníky a&nbsp;postupy</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Firemní mozek, kterého se ptá tým i&nbsp;agenti</b></li>
+          <li><span>Poptávky a&nbsp;dotazy zákazníků</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Odpovědi podle vašich podmínek, ke schválení</b></li>
+          <li><span>Smlouvy a&nbsp;objednávky</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Termíny a&nbsp;částky hlídané v&nbsp;jedné tabulce</b></li>
           <li><span>Firmy, které chcete oslovit</span><svg aria-hidden="true"><use href="#spoj"/></svg><b>Ověřené informace a&nbsp;první zprávy ke schválení</b></li>
         </ul>
+        <p class="aside">Ukázka: e-maily, kterými oslovuji firmy a&nbsp;školy, připravuje můj vlastní AI agent. Najde organizaci, ověří fakta na jejím webu, napíše návrh a&nbsp;já ho schválím jedním zaškrtnutím.</p>
       </div>
       <div class="offer">
         <div class="pic"><svg viewBox="60 150 520 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor"><path stroke-width="1" opacity=".45" d="M109,0 104,11 101,20 99,32 98,44 99,56 100,68 103,80 106,88 110,96 116,105 122,112 128,117 136,122 144,126 152,128 164,129 172,128 184,126 196,121 206,116 216,109 224,102 232,93 238,84 242,76 246,64 248,52 249,40 247,28 245,20 240,8 235,0M94,0 90,12 87,24 86,36 86,48 87,64 89,76 92,88 96,100 103,112 108,120 115,128 120,132 128,137 136,141 144,143 156,144 168,143 184,140 196,135 208,130 220,122 228,115 236,107 244,96 251,84 256,72 259,60 261,48 261,36 259,24 256,12 251,0M82,0 78,12 75,28 74,44 75,56 76,72 80,88 84,104 88,114 93,124 100,135 104,140 112,147 120,152 128,156 136,158 148,159 160,158 176,155 192,150 204,145 220,136 230,128 240,119 249,108 257,96 263,84 268,69 271,56 272,44 271,28 270,20 269,12 264,0M430,616 425,612 420,610 412,607 404,606 396,607 388,608 380,611 369,616M70,0 67,12 64,28 64,44 64,60 66,76 70,96 75,116 80,130 84,140 92,152 96,157 104,164 112,169 120,172 128,174 140,174 156,173 172,169 188,164 207,156 224,146 236,137 246,128 256,117 264,104 272,89 277,76 280,60 282,44 282,28 280,12 277,0M454,616 452,611 448,604 444,600 440,596 436,593 432,591 424,589 420,588 412,588 404,589 396,590 388,593 380,596 364,605 348,616M47,0 45,12 44,28 43,44 44,64 46,84 50,108 55,140 60,165 66,188 69,196 74,204 76,207 80,211 84,213 88,214 96,215 104,215 112,214 136,208 168,197 196,185 216,175 234,164 250,152 262,140 272,128 282,112 290,96 293,88 296,76 300,56 302,36 301,16 299,0M896,296 883,304 874,312 866,320 859,328 854,336 850,344 847,352 846,360 846,368 848,376 852,384 858,392 865,400 874,408 884,415 896,422M0,359 4,352 8,344 11,336 12,328 12,324 10,320 8,317 4,315 0,314M491,616 491,596 489,580 487,568 483,560 481,556 477,552 472,548 464,545 458,544 452,544 440,545 424,548 408,554 388,564 372,573 352,587 336,601 320,616M36,0 35,12 34,24 33,48 35,76 42,136 45,164 45,192 44,212 42,224 39,232 35,240 30,248 20,260 10,268 0,276M0,393 12,380 20,370 27,360 35,348 40,340 48,325 62,292 68,280 76,268 82,260 87,256 92,251 102,244 122,232 146,220 200,195 216,187 228,180 244,169 256,160 268,148 276,139 286,124 295,108 301,92 306,76 310,56 311,36 311,16 310,0M896,275 876,284 854,296 837,308 822,320 810,332 801,344 799,348 796,356 794,364 795,372 798,380 800,384 806,392 817,404 832,416 854,432 876,446 896,457M509,616 515,580 517,560 518,544 516,532 514,524 512,520 508,516 504,513 500,512 496,511 488,510 480,511 472,512 460,515 448,520 432,526 420,532 396,544 372,560 352,575 340,585 328,596 309,616M25,0 23,20 23,40 25,64 29,116 31,136 31,160 30,180 26,200 21,216 17,224 13,232 7,240 0,249M0,414 25,388 35,376 44,364 53,352 60,340 81,304 91,288 103,272 114,260 129,248 148,235 167,224 220,196 244,181 256,172 266,164 276,154 284,144 293,132 301,116 308,100 314,80 318,60 320,40 321,20 320,0M896,258 880,263 864,268 834,280 800,296 777,308 763,316 745,328 740,332 731,340 725,348 723,352 721,356 719,364 719,368 720,372 722,376 724,380 732,388 737,392 755,404 816,439 844,457 872,476 883,484 896,495M528,616 544,560 550,540 555,516 557,500 557,492 556,484 555,480 552,475 548,471 544,468 540,467 532,466 524,466 512,469 500,472 484,479 468,487 448,498 408,522 392,532 376,544 360,556 348,566 324,589 312,601 299,616M14,0 13,16 13,36 14,56 19,116 20,136 19,156 17,176 13,192 8,208 0,223M0,431 34,396 52,376 61,364 72,348 97,308 108,292 120,277 132,265 147,252 164,240 184,228 228,203 252,187 264,178 276,168 284,159 292,150 301,136 310,120 316,104 322,84 327,64 329,44 330,20 330,0M896,243 868,248 840,254 812,261 764,274 746,280 732,285 720,291 708,297 698,304 688,312 673,328 656,348 628,386 620,394 616,398 608,403 596,409 548,424 532,430 520,435 504,443 488,452 456,472 432,489 404,509 380,527 360,543 340,561 324,577 304,598 289,616M549,616 565,572 593,492 600,475 608,458 616,444 620,439 627,432 632,428 636,426 648,422 660,420 680,420 696,422 716,425 736,430 752,435 768,442 788,451 808,461 824,471 840,482 856,495 869,508 880,520 888,532 896,546M0,463 13,448 52,408 70,388 89,364 128,308 140,294 153,280 168,266 187,252 205,240 248,214 272,197 283,188 292,180 300,171 308,162 317,148 326,132 332,116 338,96 343,76 347,52 349,24 350,0M896,215 872,213 848,211 828,207 808,203 796,199 780,193 769,188 740,172 728,168 720,167 712,168 704,170 696,174 692,177 684,184 676,194 672,199 664,213 638,264 625,288 614,304 605,316 596,327 588,336 572,351 556,364 540,376 488,411 456,435 428,457 396,485 360,517 328,549 296,584 270,616M603,616 612,576 617,560 621,548 626,536 632,524 636,516 642,508 648,501 656,493 664,488 672,483 680,480 692,476 700,475 712,474 724,475 736,477 749,480 764,485 780,492 792,499 804,507 815,516 823,524 832,535 839,544 846,556 851,568 856,580 867,616M0,478 8,468 18,456 62,412 80,392 99,368 128,328 140,312 152,298 164,285 179,272 196,259 212,248 260,218 280,204 290,196 300,187 308,178 317,168 325,156 334,140 340,124 346,104 351,84 355,56 358,28 360,0M896,201 874,196 856,191 840,184 828,178 819,172 809,164 800,156 781,136 772,128 760,120 752,117 744,114 736,113 728,113 720,113 708,116 700,119 692,122 684,127 672,136 660,147 650,160 642,172 636,184 631,196 614,248 604,272 598,284 591,296 583,308 573,320 560,334 545,348 525,364 480,398 452,420 424,444 388,477 352,512 320,546 288,582 260,616M641,616 639,608 638,596 638,584 639,572 642,560 646,548 650,540 656,529 660,524 668,515 676,509 684,505 692,501 700,499 708,498 720,497 732,498 744,500 755,504 765,508 776,514 785,520 795,528 803,536 810,544 816,552 820,560 825,572 829,584 831,596 832,608 831,616M0,495 10,480 23,464 36,451 71,416 89,396 105,376 147,320 158,308 169,296 186,280 204,266 220,256 268,225 292,208 302,200 312,190 320,181 328,172 336,159 344,144 350,128 356,108 361,84 365,60 368,28 370,0M896,185 884,181 872,176 864,171 853,164 843,156 835,148 811,120 800,108 792,102 784,97 776,93 768,89 756,86 744,85 732,84 720,85 708,88 696,92 684,98 672,105 656,117 648,124 640,132 633,140 626,148 616,164 608,180 603,192 600,204 589,244 585,256 580,268 575,280 568,292 563,300 554,312 543,324 527,340 508,356 464,392 440,413 408,442 376,473 344,507 312,542 276,584 251,616M697,616 688,611 680,604 676,598 673,592 671,584 670,576 671,568 672,560 675,552 680,544 687,536 692,532 700,528 708,525 716,523 724,523 736,524 744,526 752,529 760,533 768,538 776,545 782,552 787,560 791,568 794,576 795,584 795,592 793,600 791,604 788,608 785,612 780,616M0,512 7,500 12,492 24,477 36,464 76,424 94,404 114,380 152,331 164,317 176,304 194,288 212,274 232,261 278,232 300,216 310,208 320,199 328,191 337,180 345,168 353,152 360,136 366,116 370,96 373,72 377,40 381,0M896,169 881,160 876,156 867,148 856,136 831,104 819,92 812,86 802,80 794,76 784,72 768,67 752,65 736,64 720,66 708,68 692,73 676,81 660,91 648,100 640,106 621,124 607,140 598,152 593,160 586,172 580,188 575,204 563,248 556,268 550,280 546,288 538,300 532,308 521,320 505,336 448,387 428,406 400,433 372,462 340,497 308,534 268,582 242,616M0,554 7,536 15,520 24,505 34,492 52,472 89,436 109,416 130,392 168,345 188,324 208,306 228,291 251,276 300,247 324,231 336,221 346,212 356,202 364,192 372,180 380,164 386,148 390,132 393,104 399,36 402,0M896,126 889,116 868,84 857,72 848,64 836,56 824,51 804,44 788,40 764,36 740,34 720,35 704,37 688,42 672,49 656,58 636,72 610,92 587,112 570,128 560,140 553,148 542,164 538,172 532,184 525,204 516,238 510,256 505,268 501,276 496,286 489,296 477,312 463,328 396,400 356,446 332,475 308,506 244,588 223,616M0,581 6,560 14,540 20,528 24,521 36,503 45,492 56,481 98,440 118,420 136,400 172,358 192,336 212,318 224,309 237,300 263,284 320,252 336,242 348,234 360,224 369,216 377,208 387,196 395,184 400,172 404,160 407,144 409,120 409,72 410,48 412,24 414,0M896,95 884,76 875,64 868,57 861,52 848,44 832,38 811,32 780,26 752,22 732,21 716,22 700,24 684,28 672,33 656,42 640,52 618,68 578,100 550,124 530,144 517,160 509,172 501,188 495,204 484,244 479,260 476,268 470,280 458,300 447,316 434,332 372,406 344,441 213,616M896,61 892,56 884,48 879,44 872,39 864,35 856,32 846,28 832,24 812,20 789,16 764,12 744,10 728,9 716,9 704,10 692,12 680,15 672,18 660,24 648,31 628,45 568,89 488,147 476,154 468,159 460,161 456,161 452,160 448,158 444,153 440,146 436,135 434,128 428,104 425,80 424,56 424,28 426,0M0,616 8,582 12,568 16,556 21,544 27,532 32,524 40,513 48,503 60,489 72,478 108,444 124,428 142,408 180,366 192,354 204,342 220,329 236,317 252,307 272,296 348,259 408,228 416,225 420,223 424,223 429,224 432,226 434,228 436,231 438,236 439,248 439,260 436,272 433,284 427,296 419,312 409,328 393,352 336,430 268,528 203,616M680,0 672,3 664,6 656,10 644,17 632,25 580,63 556,79 536,90 520,99 504,106 492,109 484,110 480,110 472,109 468,108 464,106 460,103 456,99 452,93 448,85 446,80 443,72 442,64 439,44 438,24 440,0M8,616 16,584 20,572 24,560 29,548 36,536 40,528 48,517 56,508 68,495 130,436 150,416 184,380 204,360 224,344 244,330 264,319 288,308 312,299 328,295 340,292 348,291 356,291 364,292 368,294 372,296 375,300 376,302 378,308 378,316 376,324 372,336 367,348 359,364 350,380 333,408 295,468 272,504 244,544 192,616M612,0 596,14 582,24 568,33 556,40 544,46 532,50 520,52 512,53 504,52 496,50 492,47 488,44 484,40 479,32 476,23 474,12 473,0M27,616 32,596 36,583 41,568 48,554 56,541 64,530 72,520 84,508 101,492 143,456 188,417 204,404 216,395 232,385 240,381 248,378 260,376 268,376 272,377 277,380 281,384 282,388 283,392 284,400 282,412 279,424 273,440 267,456 251,488 240,508 231,524 213,552 169,616M581,0 572,7 564,12 552,18 540,22 528,24 520,23 516,22 512,20 508,17 503,12 500,6 498,0M39,616 43,600 46,588 50,576 56,564 63,552 71,540 80,529 89,520 106,504 128,487 164,459 188,442 204,433 216,428 224,426 228,426 232,426 236,429 239,432 240,434 242,440 242,448 241,456 239,464 236,476 231,488 220,512 205,540 192,560 155,616M54,616 56,604 60,592 64,580 68,571 72,564 80,552 88,542 96,533 108,523 120,513 136,502 152,492 164,486 176,482 184,480 188,480 192,481 196,484 198,488 199,492 199,496 197,508 192,524 184,540 176,556 164,576 138,616"/><path stroke-width="2" opacity=".9" d="M128,0 122,8 118,16 115,24 113,32 112,43 112,52 114,64 116,72 120,80 124,88 130,96 136,101 144,107 152,110 160,112 168,112 180,111 188,109 196,105 204,101 212,94 218,88 224,80 228,72 232,63 234,52 235,44 234,32 232,24 228,16 223,8 216,0M58,0 56,12 54,28 53,44 54,64 56,84 61,108 65,128 71,148 76,160 80,168 86,176 92,182 96,185 104,189 112,191 124,192 140,190 160,186 184,178 204,169 220,161 236,150 248,140 260,128 269,116 278,100 284,84 289,68 292,48 292,32 291,16 288,0M896,329 892,336 889,344 889,348 888,356 889,364 891,368 892,372 896,378M473,616 471,604 468,595 464,586 459,580 455,576 448,571 440,569 428,568 416,569 404,572 392,576 380,582 368,589 356,597 344,606 333,616M2,0 2,16 2,32 9,100 10,116 10,132 9,148 7,164 4,180 0,193M0,447 12,434 44,402 63,380 81,356 108,316 119,300 132,284 144,272 160,258 179,244 196,233 240,207 262,192 272,184 284,174 292,165 300,156 308,144 317,128 324,112 330,92 334,72 338,48 340,24 340,0M896,229 808,234 759,236 740,237 728,239 720,241 708,246 700,250 688,259 680,266 672,275 664,284 622,336 608,351 596,362 580,375 567,384 508,418 480,436 448,459 412,487 372,520 340,549 324,565 308,582 292,600 279,616M573,616 582,592 599,544 607,524 617,504 621,496 628,486 636,477 644,470 652,464 660,460 668,457 680,453 688,452 700,451 716,452 732,454 748,458 764,463 780,470 796,478 812,488 824,497 836,507 845,516 852,524 861,536 868,548 874,560 896,607M0,531 5,520 12,508 20,496 29,484 44,468 84,428 103,408 120,388 160,338 172,324 184,312 204,294 223,280 241,268 288,239 312,223 324,213 333,204 341,196 351,184 358,172 366,156 372,140 376,124 380,108 382,88 391,0M896,150 885,140 878,132 869,120 852,96 846,88 838,80 827,72 816,65 804,60 792,56 772,51 752,49 732,48 716,50 700,53 684,59 667,68 648,80 636,89 623,100 601,120 594,128 583,140 574,152 569,160 561,176 554,192 550,208 540,244 533,264 528,276 523,284 518,292 510,304 500,316 489,328 412,403 388,428 364,454 336,486 304,525 256,585 233,616M641,0 628,9 587,40 572,50 556,60 540,68 524,75 516,77 508,79 496,80 488,79 484,78 480,76 476,74 470,68 464,60 459,48 456,34 455,16 455,0M17,616 24,588 28,575 32,564 38,552 44,540 56,523 68,509 80,497 138,444 192,392 212,374 228,362 244,352 260,344 276,338 284,335 292,334 300,333 308,333 312,334 317,336 323,340 325,344 327,348 327,352 327,360 325,372 321,384 314,400 307,416 292,444 279,468 253,512 232,544 181,616"/></g></svg></div>
         <div>
           <h3>AI řešení na míru</h3>
           <p class="price">Cena předem</p>
-          <p>Po 15minutovém hovoru pošlu návrh na jednu stránku: co řešení udělá, kde poběží a&nbsp;jaká data do něj smí. Cenu a&nbsp;termín vám řeknu dřív, než se začne stavět.</p>
-          <ul>
-            <li>Kde to jde, stavím na nástrojích, které už používáte</li>
-            <li>Výstupy pro zákazníky může před odesláním schvalovat člověk</li>
-            <li>Návod a&nbsp;zaškolení lidí, kteří s&nbsp;řešením pracují</li>
-            <li>Dá se spojit s&nbsp;dílnou pro celý tým</li>
-          </ul>
-          <p class="pilot">Ukázka: e-maily, kterými oslovuji firmy a&nbsp;školy, připravuje můj vlastní AI agent. Najde organizaci, ověří fakta na jejím webu, napíše návrh a&nbsp;já ho schválím jedním zaškrtnutím.</p>
+          <p>Od první schůzky po běžící řešení:</p>
+          <ol class="az">
+            <li><b>Schůzka, hodina zdarma.</b> Projdeme proces, data a&nbsp;nástroje.</li>
+            <li><b>Návrh na jednu stránku.</b> Co řešení udělá, kde poběží, jaká data smí. Cena a&nbsp;termín předem.</li>
+            <li><b>Stavba.</b> Kde to jde, na nástrojích, které už používáte.</li>
+            <li><b>Zkušební provoz.</b> Výstupy schvaluje člověk, dokud řešení nesedí.</li>
+            <li><b>Předání.</b> Návod a&nbsp;zaškolení lidí, kteří s&nbsp;ním pracují.</li>
+          </ol>
         </div>
       </div>
     </div>
@@ -373,10 +376,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
   <div class="in">
     <h2>Jak to probíhá</h2>
     <ol class="steps">
-      <li><b>Hovor, 15&nbsp;minut</b><p>Zeptám se, kdo by se účastnil, na jakých úkolech a&nbsp;v&nbsp;jakém nástroji smíte pracovat. Řeknu otevřeně, jestli vám dílna pomůže.</p></li>
-      <li><b>Objednávka a&nbsp;příprava</b><p>Pošlu objednávku na jednu stránku, stačí odpovědět „Souhlasím“. Účastníci mi pět dní předem pošlou svůj úkol a&nbsp;já k&nbsp;němu připravím příklady.</p></li>
-      <li><b>Dílna</b><p>Krátce, jak AI funguje a&nbsp;co do ní nepatří, jeden společný příklad, pak hlavně práce každého na vlastním úkolu. Na konci si každý dopíše svůj postup.</p></li>
-      <li><b>Po dílně</b><p>Do tří pracovních dnů pošlu sepsané postupy, návrh pravidel a&nbsp;záznam o&nbsp;školení (školám osvědčení), potom fakturu. Zhruba za měsíc se zeptám, co se osvědčilo.</p></li>
+      <li><b>Hovor, 15&nbsp;minut</b><p>Zeptám se, kdo by se účastnil, co se u&nbsp;vás opakuje a&nbsp;v&nbsp;jakém nástroji smíte pracovat. Řeknu otevřeně, jestli vám dílna pomůže.</p></li>
+      <li><b>Objednávka a&nbsp;příprava</b><p>Pošlu objednávku na jednu stránku, stačí odpovědět „Souhlasím“. Pět dní předem mi pošlete, na čem chcete pracovat: firma jeden opakovaný proces pro agenta, učitelé své přípravy.</p></li>
+      <li><b>Dílna</b><p>Nejdřív základy: tokeny a&nbsp;kontext, chat a&nbsp;kód, agenti, MCP a&nbsp;bezpečnost. Pak hlavně práce: firma staví a&nbsp;zkouší agenta na svém procesu, učitelé pracují na vlastních přípravách.</p></li>
+      <li><b>Po dílně</b><p>Do tří pracovních dnů pošlu kartu agenta (školám sepsané přípravy), návrh pravidel a&nbsp;záznam o&nbsp;školení, školám osvědčení. Zhruba za měsíc se zeptám, co se osvědčilo.</p></li>
     </ol>
   </div>
 </section>
@@ -385,18 +388,23 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
   <div class="in">
     <h2>Program</h2>
     <h3 class="when">Pro firmy: 4&nbsp;hodiny</h3>
-    <ol class="time" style="--cols:minmax(96px,30fr) minmax(96px,30fr) minmax(96px,45fr) minmax(96px,15fr) minmax(96px,90fr) minmax(96px,30fr)">
-      <li><span>30&nbsp;min</span><b>Jak AI funguje a&nbsp;kde se plete</b></li>
-      <li><span>30&nbsp;min</span><b>Co do AI patří a&nbsp;co&nbsp;ne</b></li>
-      <li><span>45&nbsp;min</span><b>Společně na jednom vašem příkladu</b></li>
+    <p class="part">Základy</p>
+    <ol class="time" style="--cols:minmax(96px,20fr) minmax(96px,20fr) minmax(96px,20fr) minmax(96px,20fr)">
+      <li><span>20&nbsp;min</span><b>Jak AI funguje: tokeny, kontext a&nbsp;proč se plete</b></li>
+      <li><span>20&nbsp;min</span><b>Chat, projekt, nebo kód</b></li>
+      <li><span>20&nbsp;min</span><b>Co je agent a&nbsp;jak se napojí: MCP a&nbsp;konektory</b></li>
+      <li><span>20&nbsp;min</span><b>Bezpečnost: data, oprávnění, schvalování</b></li>
+    </ol>
+    <p class="part">Agent na váš proces</p>
+    <ol class="time" style="--cols:minmax(96px,15fr) minmax(96px,110fr) minmax(96px,35fr)">
       <li class="pause"><span>15&nbsp;min</span><b>Pauza</b></li>
-      <li class="big"><span>90&nbsp;min</span><b>Samostatná práce na vlastním úkolu s&nbsp;individuální podporou</b></li>
-      <li><span>30&nbsp;min</span><b>Sdílení výsledků a&nbsp;další kroky</b></li>
+      <li class="big"><span>110&nbsp;min</span><b>Stavba agenta a&nbsp;zkouška na skutečných datech, s&nbsp;individuální podporou</b></li>
+      <li><span>35&nbsp;min</span><b>Co smí agent, kdo schvaluje, sdílení a&nbsp;další kroky</b></li>
     </ol>
     <h3 class="when">Pro sborovny: dvě odpoledne po 3&nbsp;hodinách, mezi nimi asi čtyři týdny</h3>
     <p class="part">1.&nbsp;odpoledne</p>
     <ol class="time" style="--cols:minmax(96px,25fr) minmax(96px,25fr) minmax(96px,30fr) minmax(96px,10fr) minmax(96px,70fr) minmax(96px,20fr)">
-      <li><span>25&nbsp;min</span><b>Jak AI funguje a&nbsp;kde se plete</b></li>
+      <li><span>25&nbsp;min</span><b>Základy: tokeny, agenti a&nbsp;kam tečou data</b></li>
       <li><span>25&nbsp;min</span><b>Žáci, osobní údaje a&nbsp;věkové limity</b></li>
       <li><span>30&nbsp;min</span><b>Společná příprava na jednom příkladu</b></li>
       <li class="pause"><span>10&nbsp;min</span><b>Pauza</b></li>
@@ -426,22 +434,22 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
   <div class="in safe">
     <div>
       <h2>Bezpečně od&nbsp;začátku</h2>
-      <p style="margin-top:18px">Před dílnou si ujasníme, v&nbsp;jakém nástroji smíte pracovat. Pracujeme jen s&nbsp;podklady, u&nbsp;kterých je to bezpečné, a&nbsp;ukážu, jak u&nbsp;bezplatných účtů zakázat použití vašich konverzací k&nbsp;trénování AI.</p>
+      <p style="margin-top:18px">Agent s&nbsp;přístupem k&nbsp;e-mailu nebo tabulkám je jiná věc než chat. Bezpečnost proto probíráme na tom, co skutečně stavíte, včetně skrytých pokynů v&nbsp;e-mailech a&nbsp;na webech (prompt injection) a&nbsp;toho, co po firmách chce evropský AI Act.</p>
     </div>
     <div>
-      <h3>Do AI nepatří</h3>
+      <h3>Kam tečou data</h3>
       <ul>
-        <li>Jména a&nbsp;osobní údaje žáků nebo zákazníků</li>
-        <li>Hesla a&nbsp;přístupy</li>
-        <li>Smlouvy a&nbsp;podklady, které nesmíte sdílet</li>
+        <li>Firemní, nebo osobní účet</li>
+        <li>Jestli nástroj trénuje na vašich datech a&nbsp;jak to vypnout</li>
+        <li>Kde se data ukládají a&nbsp;jak dlouho</li>
       </ul>
     </div>
     <div>
-      <h3>Do AI patří</h3>
+      <h3>Co smí agent</h3>
       <ul>
-        <li>Veřejné informace</li>
-        <li>Texty bez jmen a&nbsp;citlivých údajů</li>
-        <li>Vaše koncepty, osnovy a&nbsp;šablony</li>
+        <li>Co jen čte a&nbsp;co smí měnit nebo odeslat</li>
+        <li>Jaká oprávnění dostanou konektory a&nbsp;MCP</li>
+        <li>Kde musí schválit člověk</li>
       </ul>
     </div>
   </div>
@@ -457,7 +465,6 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
       <p class="lead">Pracuji na pomezí obchodu, marketingu a&nbsp;AI inženýrství. Stavím AI agenty a&nbsp;automatizace, které ve firmách běží každý den: vyhledávají a&nbsp;ověřují informace, připravují podklady a&nbsp;odpovědi, hlídají data. AI tedy znám z&nbsp;provozu, včetně míst, kde chybuje.</p>
       <p class="lead">Učím bez žargonu a&nbsp;na praktických úkolech. Mám za sebou sérii setkání o&nbsp;AI pro kolegy bez technického zaměření a&nbsp;lektorování v&nbsp;programu Social Impact Award pro mladé lidi se společensky prospěšnými projekty.</p>
       <p class="lead">Proč to dělám: AI umí ušetřit hodiny práce týdně, ale naučit se ji používat bezpečně si zatím mohou dovolit hlavně velké firmy s&nbsp;vlastním IT. Chci, aby z&nbsp;ní měly užitek i&nbsp;malé firmy a&nbsp;školy v&nbsp;Česku a&nbsp;aby učitelé věděli, jak s&nbsp;AI učit, ne jen jak ji zakazovat.</p>
-      <p class="lead">Dílny nabízím nově a&nbsp;reference zatím nemám. Proto pilotní ceny, faktura až po&nbsp;dílně a&nbsp;hovor předem, na kterém otevřeně řeknu, jestli vám dílna pomůže. První e-maily za mě píše můj AI agent; každou zprávu schvaluji.</p>
     </div>
   </div>
 </section>
@@ -466,15 +473,16 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
   <div class="in">
     <h2>Na co se lidé ptají</h2>
     <dl class="faq">
-      <div><dt><h3>S&nbsp;jakým nástrojem pracujeme?</h3></dt><dd>S&nbsp;tím, který u&nbsp;vás smíte používat: Copilot, ChatGPT, Gemini nebo Claude. Postupy fungují ve všech a&nbsp;nástroj vybereme na úvodním hovoru.</dd></div>
-      <div><dt><h3>Potřebujeme placené účty?</h3></dt><dd>Většinou ne, na dílnu stačí bezplatné účty. Předem poradím, kdy se vyplatí placená verze.</dd></div>
-      <div><dt><h3>Co když nejsme technicky zdatní?</h3></dt><dd>Nevadí. Stačí umět napsat e-mail a&nbsp;pracovat v&nbsp;prohlížeči, nic se neinstaluje ani neprogramuje.</dd></div>
-      <div><dt><h3>Jak probíhá objednávka a&nbsp;fakturace?</h3></dt><dd>Po hovoru pošlu objednávku na jednu stránku s&nbsp;termínem, místem, počtem účastníků a&nbsp;cenou. Stačí odpovědět „Souhlasím“. Fakturu vystavím až po&nbsp;dílně, splatnost je 14&nbsp;dní.</dd></div>
+      <div><dt><h3>S&nbsp;jakým nástrojem pracujeme?</h3></dt><dd>S&nbsp;tím, který u&nbsp;vás smíte používat: Copilot, ChatGPT, Gemini nebo Claude. Všechny dnes nabízejí vlastní asistenty a&nbsp;napojení na další aplikace; nástroj vybereme na úvodním hovoru.</dd></div>
+      <div><dt><h3>Potřebujeme placené účty?</h3></dt><dd>Na základy stačí bezplatné účty. Agent napojený na e-mail, kalendář nebo tabulky obvykle potřebuje placenou verzi aspoň pro toho, kdo ho spravuje. Na úvodním hovoru doporučím, co se u&nbsp;vás vyplatí.</dd></div>
+      <div><dt><h3>Co když nejsme technicky zdatní?</h3></dt><dd>Nevadí. Agenta stavíme bez programování v&nbsp;nástroji, který už znáte; stačí umět pracovat v&nbsp;prohlížeči. Kdy se vyplatí kód, ukážu, ale programovat nikdo nemusí.</dd></div>
+      <div><dt><h3>Jak probíhá objednávka a&nbsp;fakturace?</h3></dt><dd>Po hovoru pošlu objednávku na jednu stránku s&nbsp;termínem, místem, počtem účastníků a&nbsp;cenou. Stačí odpovědět „Souhlasím“. Fakturu vystavím až po&nbsp;dílně, splatnost je 14&nbsp;dní. Ceny jsou konečné, nejsem plátce DPH.</dd></div>
       <div><dt><h3>Co když termín nevyjde?</h3></dt><dd>Jedna změna termínu je zdarma. Zrušení je bez poplatku do 10&nbsp;pracovních dní předem, 5 až 9&nbsp;pracovních dní předem stojí polovinu ceny, později celou cenu. Když onemocním já, najdeme nový termín bez poplatku.</dd></div>
       <div><dt><h3>Jde to online?</h3></dt><dd>Dílna pro firmy ano, se stejným programem. Sborovnám a&nbsp;třídám doporučuji dílnu naživo, protože při samostatné práci pomáhám každému zvlášť.</dd></div>
       <div><dt><h3>Dá se dílna pro sborovnu zaplatit ze šablon?</h3></dt><dd>Podle dostupných informací ji lze uplatnit v&nbsp;šablonách OP JAK jako neakreditované vzdělávání v&nbsp;rozsahu 8&nbsp;vyučovacích hodin, s&nbsp;fakturou a&nbsp;osvědčením. Akreditace MŠMT se pro tento typ vzdělávání už neuděluje. Než dílnu objednáte, ověřte si to prosím u&nbsp;koordinátora svého projektu. Dílna pro studenty se platí z&nbsp;rozpočtu školy, ne ze šablon.</dd></div>
       <div><dt><h3>Mohou s&nbsp;AI pracovat i&nbsp;žáci?</h3></dt><dd>Ano, na dílně pro studenty, a&nbsp;to ve školních účtech Google nebo Microsoft. Osobní účty mají věkové limity: Claude od 18&nbsp;let, ChatGPT od 13&nbsp;let se souhlasem rodičů.</dd></div>
       <div><dt><h3>Musíme kvůli evropskému nařízení o&nbsp;AI lidi školit?</h3></dt><dd>Nařízení EU o&nbsp;umělé inteligenci (AI Act) od firem, které AI používají, očekává, že se postarají o&nbsp;AI gramotnost svých lidí. Certifikát k&nbsp;tomu nepotřebujete. Po dílně dostanete záznam o&nbsp;obsahu, který si můžete založit.</dd></div>
+      <div><dt><h3>Co je firemní mozek?</h3></dt><dd>Jedno místo, kde žijí znalosti firmy: dokumenty, ceníky, postupy a&nbsp;vzory nabídek. Tým se ho ptá jako kolegy a&nbsp;agenti z&nbsp;něj berou podklady. Stavím ho na míru; začínáme hodinovou schůzkou zdarma.</dd></div>
       <div><dt><h3>Proč mi píše AI agent?</h3></dt><dd>První oslovení za mě připravuje můj AI agent. Píše jen několika organizacím denně, každé kvůli konkrétnímu veřejnému údaji, a&nbsp;hned říká, že je AI. Každou zprávu schvaluji a&nbsp;odpovědi čtu osobně. Je to i&nbsp;ukázka toho, s&nbsp;čím AI v&nbsp;práci pomáhá: dohledat informace a&nbsp;připravit první verzi textu.</dd></div>
     </dl>
   </div>
@@ -484,7 +492,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40p
   <div class="in">
     <div>
       <h2>Začněme 15minutovým hovorem</h2>
-      <p class="lead">Popíšete, čemu se váš tým nebo sborovna věnuje a&nbsp;co vás zdržuje. Řeknu otevřeně, jestli vám dílna pomůže, a&nbsp;když ne, doporučím jinou cestu. Na hovory mám čas ve všední dny <span class="nb">12:00–13:00</span> a&nbsp;<span class="nb">16:30–18:00</span>, v&nbsp;pátek i&nbsp;<span class="nb">8:00–10:00</span>.</p>
+      <p class="lead">Popíšete, čemu se váš tým nebo sborovna věnuje a&nbsp;co vás zdržuje. Řeknu otevřeně, jestli vám dílna pomůže, a&nbsp;když ne, doporučím jinou cestu. U&nbsp;řešení na míru začínáme hodinovou schůzkou zdarma.</p>
     </div>
     <div class="act">
       <a class="btn" href="termin.html">Vybrat termín hovoru</a>
